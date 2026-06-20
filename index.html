@@ -42,17 +42,137 @@
 
     .app { max-width: 520px; margin: 0 auto; }
 
+    /* ヘッダー */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.25rem;
+      padding-top: 0.5rem;
+    }
+
     .title {
       font-size: 22px;
       font-weight: 500;
       color: var(--text);
-      margin-bottom: 1.25rem;
       display: flex;
       align-items: center;
       gap: 10px;
-      padding-top: 0.5rem;
     }
 
+    .settings-btn {
+      width: 34px;
+      height: 34px;
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-md);
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: var(--text-secondary);
+    }
+
+    .settings-btn:hover { background: var(--bg); color: var(--text); }
+    .settings-btn.active { background: var(--bg); border-color: var(--border-hover); color: var(--text); }
+
+    /* 設定パネル */
+    .settings-panel {
+      background: var(--bg);
+      border: 0.5px solid var(--border-hover);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      margin-bottom: 1.25rem;
+      display: none;
+    }
+
+    .settings-panel.open { display: block; }
+
+    .settings-title {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .settings-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+
+    .settings-row:last-child { margin-bottom: 0; }
+
+    .settings-row label {
+      font-size: 13px;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      min-width: 60px;
+    }
+
+    .settings-row input {
+      flex: 1;
+      height: 36px;
+      padding: 0 10px;
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      background: var(--bg-secondary);
+      color: var(--text);
+      outline: none;
+      font-family: monospace;
+    }
+
+    .settings-row input:focus { box-shadow: 0 0 0 2px rgba(0,0,0,0.1); }
+    .settings-row input::placeholder { color: var(--text-tertiary); font-family: inherit; }
+
+    .settings-row select {
+      flex: 1;
+      height: 36px;
+      padding: 0 8px;
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      background: var(--bg-secondary);
+      color: var(--text);
+      outline: none;
+    }
+
+    .small-btn {
+      height: 36px;
+      padding: 0 12px;
+      border: 0.5px solid var(--border-hover);
+      border-radius: var(--radius-md);
+      background: transparent;
+      color: var(--text);
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .small-btn:hover { background: var(--bg-secondary); }
+    .small-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    .status-msg {
+      font-size: 12px;
+      padding: 4px 8px;
+      border-radius: var(--radius-md);
+      margin-top: 6px;
+    }
+
+    .status-msg.ok  { background: #EAF3DE; color: #27500A; }
+    .status-msg.err { background: #FCEBEB; color: #A32D2D; }
+    .status-msg.loading { background: #E6F1FB; color: #0C447C; }
+
+    /* 追加フォーム */
     .add-form {
       background: var(--bg);
       border: 0.5px solid var(--border-hover);
@@ -83,7 +203,7 @@
 
     .add-form input[type="datetime-local"] {
       flex: 1;
-      height: 38px;
+      height: 36px;
       padding: 0 10px;
       border: 0.5px solid var(--border);
       border-radius: var(--radius-md);
@@ -122,12 +242,8 @@
     .add-btn:hover { background: var(--bg-secondary); }
     .add-btn:active { transform: scale(0.98); }
 
-    .filters {
-      display: flex;
-      gap: 6px;
-      margin-bottom: 0.75rem;
-      flex-wrap: wrap;
-    }
+    /* フィルター */
+    .filters { display: flex; gap: 6px; margin-bottom: 0.75rem; flex-wrap: wrap; }
 
     .filter-btn {
       height: 30px;
@@ -151,6 +267,7 @@
 
     .count { font-size: 13px; color: var(--text-tertiary); margin-bottom: 0.75rem; }
 
+    /* タスクカード */
     .tasks { display: flex; flex-direction: column; gap: 8px; }
 
     .task-card {
@@ -164,7 +281,7 @@
     }
 
     .task-card:hover { border-color: var(--border-hover); }
-    .task-card.overdue { border-left: 3px solid #E24B4A; }
+    .task-card.overdue  { border-left: 3px solid #E24B4A; }
     .task-card.due-soon { border-left: 3px solid #EF9F27; }
 
     .status-btn {
@@ -220,16 +337,27 @@
       padding: 2px 8px;
       border-radius: var(--radius-md);
       font-weight: 500;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 3px;
     }
 
-    .due-normal { background: #E6F1FB; color: #0C447C; }
-    .due-soon   { background: #FAEEDA; color: #633806; }
+    .due-normal  { background: #E6F1FB; color: #0C447C; }
+    .due-soon    { background: #FAEEDA; color: #633806; }
     .due-overdue { background: #FCEBEB; color: #A32D2D; }
 
-    .task-actions { display: flex; gap: 2px; flex-shrink: 0; }
+    .synced-badge {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: var(--radius-md);
+      background: #EAF3DE;
+      color: #27500A;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .task-actions { display: flex; gap: 2px; flex-shrink: 0; align-items: flex-start; }
 
     .icon-btn {
       width: 30px;
@@ -248,8 +376,11 @@
     }
 
     .icon-btn:hover { background: var(--bg-secondary); color: var(--text); }
-    .icon-btn.del:hover { color: #A32D2D; background: #FCEBEB; }
-    .icon-btn.gcal:hover { color: #185FA5; background: #E6F1FB; }
+    .icon-btn.del:hover    { color: #A32D2D; background: #FCEBEB; }
+    .icon-btn.gcal:hover   { color: #185FA5; background: #E6F1FB; }
+    .icon-btn.ttree:hover  { color: #3C3489; background: #EEEDFE; }
+    .icon-btn.ttree.synced { color: #27500A; }
+    .icon-btn:disabled     { opacity: 0.35; cursor: not-allowed; pointer-events: none; }
 
     .empty {
       text-align: center;
@@ -263,10 +394,40 @@
 </head>
 <body>
   <div class="app">
-    <div class="title">
-      <i class="ti ti-checkbox" aria-hidden="true"></i> My Todo
+    <div class="header">
+      <div class="title">
+        <i class="ti ti-checkbox" aria-hidden="true"></i> My Todo
+      </div>
+      <button class="settings-btn" id="settings-toggle" onclick="toggleSettings()" aria-label="設定" title="TimeTree設定">
+        <i class="ti ti-settings" aria-hidden="true"></i>
+      </button>
     </div>
 
+    <!-- TimeTree設定パネル -->
+    <div class="settings-panel" id="settings-panel">
+      <div class="settings-title">
+        <i class="ti ti-calendar-event" aria-hidden="true"></i> TimeTree 連携設定
+      </div>
+      <div class="settings-row">
+        <label>アクセストークン</label>
+        <input type="password" id="tt-token" placeholder="Personal Access Token" autocomplete="off" />
+      </div>
+      <div class="settings-row">
+        <label>カレンダー</label>
+        <select id="tt-calendar">
+          <option value="">-- トークンを入力して読み込む --</option>
+        </select>
+        <button class="small-btn" onclick="loadCalendars()">
+          <i class="ti ti-refresh" aria-hidden="true"></i>読み込む
+        </button>
+      </div>
+      <div id="tt-status"></div>
+      <div style="margin-top:10px; font-size:11px; color:var(--text-tertiary); line-height:1.5;">
+        トークンは <a href="https://timetreeapp.com/personal_access_tokens" target="_blank" rel="noopener" style="color:inherit;">timetreeapp.com/personal_access_tokens</a> で発行できます。端末のlocalStorageに保存されます。
+      </div>
+    </div>
+
+    <!-- タスク追加フォーム -->
     <div class="add-form">
       <div class="add-row">
         <input type="text" id="new-task" placeholder="新しいタスクを入力..." maxlength="100" />
@@ -291,11 +452,19 @@
   </div>
 
   <script>
+    const TT_BASE = 'https://timetreeapis.com';
+    const TT_ACCEPT = 'application/vnd.timetree.v1+json';
+
     let tasks = JSON.parse(localStorage.getItem('todo-tasks') || '[]');
     let filter = 'all';
     let nextId = tasks.length ? Math.max(...tasks.map(t => t.id)) + 1 : 1;
+    let ttCalendars = [];
 
     function save() { localStorage.setItem('todo-tasks', JSON.stringify(tasks)); }
+
+    function getTTToken() { return localStorage.getItem('tt-token') || ''; }
+    function getTTCalId() { return localStorage.getItem('tt-calendar-id') || ''; }
+    function getTTCalName() { return localStorage.getItem('tt-calendar-name') || ''; }
 
     const STATUS = { todo: '未着手', wip: '着手中', done: '完了' };
     const BADGE  = { todo: 'badge-todo', wip: 'badge-wip', done: 'badge-done' };
@@ -308,58 +477,180 @@
 
     function dueState(due) {
       if (!due) return null;
-      const now = Date.now();
-      const dt = new Date(due).getTime();
-      const diff = dt - now;
+      const diff = new Date(due).getTime() - Date.now();
       if (diff < 0) return 'overdue';
-      if (diff < 24 * 60 * 60 * 1000) return 'soon';
+      if (diff < 24 * 3600 * 1000) return 'soon';
       return 'normal';
     }
 
     function formatDue(due) {
       if (!due) return '';
       const d = new Date(due);
-      const now = new Date();
-      const isToday = d.toDateString() === now.toDateString();
-      const mm = String(d.getMonth() + 1).padStart(2, '0');
-      const dd = String(d.getDate()).padStart(2, '0');
-      const hh = String(d.getHours()).padStart(2, '0');
-      const mi = String(d.getMinutes()).padStart(2, '0');
+      const isToday = d.toDateString() === new Date().toDateString();
+      const mm = String(d.getMonth()+1).padStart(2,'0');
+      const dd = String(d.getDate()).padStart(2,'0');
+      const hh = String(d.getHours()).padStart(2,'0');
+      const mi = String(d.getMinutes()).padStart(2,'0');
       return isToday ? `今日 ${hh}:${mi}` : `${mm}/${dd} ${hh}:${mi}`;
     }
 
     function gcalUrl(task) {
       if (!task.due) return null;
       const start = new Date(task.due);
-      const end = new Date(start.getTime() + 60 * 60 * 1000);
+      const end = new Date(start.getTime() + 3600000);
       const fmt = d => d.toISOString().replace(/[-:]/g,'').split('.')[0];
-      const params = new URLSearchParams({
-        action: 'TEMPLATE',
-        text: task.name,
-        dates: `${fmt(start)}/${fmt(end)}`,
-        details: `Todoアプリから追加: ${task.name}`
-      });
-      return `https://calendar.google.com/calendar/render?${params}`;
+      const p = new URLSearchParams({ action:'TEMPLATE', text:task.name, dates:`${fmt(start)}/${fmt(end)}` });
+      return `https://calendar.google.com/calendar/render?${p}`;
     }
 
+    /* ---- TimeTree API ---- */
+    async function ttFetch(path, opts = {}) {
+      const token = getTTToken();
+      if (!token) throw new Error('トークンが設定されていません');
+      const res = await fetch(TT_BASE + path, {
+        ...opts,
+        headers: {
+          'Authorization': `Bearer ${token}`,
+          'Accept': TT_ACCEPT,
+          'Content-Type': 'application/json',
+          ...(opts.headers || {})
+        }
+      });
+      if (!res.ok) {
+        const body = await res.json().catch(() => ({}));
+        throw new Error(body?.errors?.[0]?.title || `HTTP ${res.status}`);
+      }
+      return res.json();
+    }
+
+    async function loadCalendars() {
+      const token = document.getElementById('tt-token').value.trim();
+      if (!token) { setTTStatus('トークンを入力してください', 'err'); return; }
+      localStorage.setItem('tt-token', token);
+
+      setTTStatus('読み込み中...', 'loading');
+      try {
+        const data = await ttFetch('/calendars');
+        ttCalendars = data.data || [];
+        const sel = document.getElementById('tt-calendar');
+        sel.innerHTML = ttCalendars.map(c =>
+          `<option value="${esc(c.id)}">${esc(c.attributes.name)}</option>`
+        ).join('');
+        const savedId = getTTCalId();
+        if (savedId && ttCalendars.find(c => c.id === savedId)) sel.value = savedId;
+        sel.onchange = () => {
+          const c = ttCalendars.find(x => x.id === sel.value);
+          if (c) {
+            localStorage.setItem('tt-calendar-id', c.id);
+            localStorage.setItem('tt-calendar-name', c.attributes.name);
+          }
+        };
+        if (!savedId && ttCalendars[0]) {
+          localStorage.setItem('tt-calendar-id', ttCalendars[0].id);
+          localStorage.setItem('tt-calendar-name', ttCalendars[0].attributes.name);
+        }
+        setTTStatus(`${ttCalendars.length} 件のカレンダーを取得しました`, 'ok');
+        render();
+      } catch (e) {
+        setTTStatus('エラー: ' + e.message, 'err');
+      }
+    }
+
+    async function syncToTimeTree(id) {
+      const t = tasks.find(t => t.id === id);
+      if (!t || !t.due) return;
+      const calId = getTTCalId();
+      if (!calId) { alert('設定パネルでカレンダーを選択してください'); return; }
+
+      const btn = document.getElementById(`tt-btn-${id}`);
+      if (btn) { btn.disabled = true; btn.innerHTML = '<i class="ti ti-loader-2" style="animation:spin 1s linear infinite"></i>'; }
+
+      const start = new Date(t.due);
+      const end = new Date(start.getTime() + 3600000);
+
+      try {
+        await ttFetch(`/calendars/${calId}/events`, {
+          method: 'POST',
+          body: JSON.stringify({
+            data: {
+              attributes: {
+                category: 'schedule',
+                title: t.name,
+                all_day: false,
+                start_at: start.toISOString(),
+                start_timezone: 'Asia/Tokyo',
+                end_at: end.toISOString(),
+                end_timezone: 'Asia/Tokyo',
+                description: `Todoアプリから同期 (${STATUS[t.status]})`
+              },
+              relationships: {
+                label: { data: { id: '1', type: 'label' } }
+              }
+            }
+          })
+        });
+        t.ttSynced = true;
+        save();
+        render();
+      } catch (e) {
+        if (btn) { btn.disabled = false; btn.innerHTML = '<i class="ti ti-calendar-plus"></i>'; }
+        alert('TimeTree登録エラー: ' + e.message);
+      }
+    }
+
+    function setTTStatus(msg, type) {
+      const el = document.getElementById('tt-status');
+      el.className = 'status-msg ' + type;
+      el.textContent = msg;
+    }
+
+    function toggleSettings() {
+      const panel = document.getElementById('settings-panel');
+      const btn = document.getElementById('settings-toggle');
+      const open = panel.classList.toggle('open');
+      btn.classList.toggle('active', open);
+      if (open) {
+        const saved = getTTToken();
+        if (saved) document.getElementById('tt-token').value = saved;
+        if (ttCalendars.length === 0 && saved) loadCalendars();
+      }
+    }
+
+    /* ---- 描画 ---- */
     function render() {
       const list = document.getElementById('task-list');
       const visible = filter === 'all' ? tasks : tasks.filter(t => t.status === filter);
+      const hasToken = !!getTTToken();
       document.getElementById('count').textContent = `${visible.length} 件のタスク`;
+
       if (!visible.length) {
         list.innerHTML = '<div class="empty"><i class="ti ti-mood-smile" aria-hidden="true"></i>タスクはありません</div>';
         return;
       }
+
       list.innerHTML = visible.map(t => {
         const state = t.status !== 'done' ? dueState(t.due) : null;
         const cardClass = state === 'overdue' ? ' overdue' : state === 'soon' ? ' due-soon' : '';
+
         const dueBadge = t.due ? (() => {
           const cls = state === 'overdue' ? 'due-overdue' : state === 'soon' ? 'due-soon' : 'due-normal';
           const icon = state === 'overdue' ? 'ti-alert-circle' : 'ti-clock';
           return `<span class="due-badge ${cls}"><i class="ti ${icon}" style="font-size:11px" aria-hidden="true"></i>${esc(formatDue(t.due))}</span>`;
         })() : '';
+
+        const syncedBadge = t.ttSynced
+          ? `<span class="synced-badge"><i class="ti ti-calendar-check" style="font-size:11px" aria-hidden="true"></i>TimeTree登録済</span>`
+          : '';
+
         const gcal = gcalUrl(t);
-        const gcalBtn = gcal ? `<a class="icon-btn gcal" href="${esc(gcal)}" target="_blank" rel="noopener" title="Googleカレンダーに追加" aria-label="Googleカレンダーに追加"><i class="ti ti-brand-google" aria-hidden="true"></i></a>` : '';
+        const gcalBtn = gcal
+          ? `<a class="icon-btn gcal" href="${esc(gcal)}" target="_blank" rel="noopener" title="Googleカレンダーに追加" aria-label="Googleカレンダーに追加"><i class="ti ti-brand-google" aria-hidden="true"></i></a>`
+          : '';
+
+        const ttBtn = (t.due && hasToken)
+          ? `<button id="tt-btn-${t.id}" class="icon-btn ttree${t.ttSynced ? ' synced' : ''}" onclick="syncToTimeTree(${t.id})" title="${t.ttSynced ? 'TimeTree登録済み' : 'TimeTreeに追加'}" aria-label="TimeTreeに追加"><i class="ti ${t.ttSynced ? 'ti-calendar-check' : 'ti-calendar-plus'}" aria-hidden="true"></i></button>`
+          : '';
+
         return `
           <div class="task-card${cardClass}">
             <button class="status-btn" onclick="cycleStatus(${t.id})" title="${STATUS[NEXT[t.status]]}に変更" aria-label="状態を変更">
@@ -370,10 +661,12 @@
               <div class="task-meta">
                 <span class="status-badge ${BADGE[t.status]}">${STATUS[t.status]}</span>
                 ${dueBadge}
+                ${syncedBadge}
               </div>
             </div>
             <div class="task-actions">
               ${gcalBtn}
+              ${ttBtn}
               <button class="icon-btn del" onclick="deleteTask(${t.id})" aria-label="削除">
                 <i class="ti ti-trash" aria-hidden="true"></i>
               </button>
@@ -388,7 +681,7 @@
       const due = document.getElementById('new-due');
       const name = inp.value.trim();
       if (!name) { inp.focus(); return; }
-      tasks.unshift({ id: nextId++, name, status: 'todo', due: due.value || null });
+      tasks.unshift({ id: nextId++, name, status: 'todo', due: due.value || null, ttSynced: false });
       inp.value = '';
       due.value = '';
       save();
@@ -416,6 +709,11 @@
     document.getElementById('new-task').addEventListener('keydown', e => {
       if (e.key === 'Enter') addTask();
     });
+
+    /* スピナー用CSS */
+    const style = document.createElement('style');
+    style.textContent = '@keyframes spin { to { transform: rotate(360deg); } }';
+    document.head.appendChild(style);
 
     render();
   </script>
