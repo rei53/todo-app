@@ -40,16 +40,13 @@
       padding: 1rem;
     }
 
-    .app {
-      max-width: 520px;
-      margin: 0 auto;
-    }
+    .app { max-width: 520px; margin: 0 auto; }
 
     .title {
       font-size: 22px;
       font-weight: 500;
       color: var(--text);
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.25rem;
       display: flex;
       align-items: center;
       gap: 10px;
@@ -57,31 +54,58 @@
     }
 
     .add-form {
-      display: flex;
-      gap: 8px;
+      background: var(--bg);
+      border: 0.5px solid var(--border-hover);
+      border-radius: var(--radius-lg);
+      padding: 14px;
       margin-bottom: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
     }
 
-    .add-form input {
+    .add-row { display: flex; gap: 8px; }
+
+    .add-form input[type="text"] {
       flex: 1;
-      height: 42px;
-      padding: 0 14px;
-      border: 0.5px solid var(--border-hover);
+      height: 40px;
+      padding: 0 12px;
+      border: 0.5px solid var(--border);
       border-radius: var(--radius-md);
       font-size: 15px;
-      background: var(--bg);
+      background: var(--bg-secondary);
       color: var(--text);
       outline: none;
     }
 
-    .add-form input:focus {
-      box-shadow: 0 0 0 2px rgba(0,0,0,0.15);
+    .add-form input[type="text"]:focus { box-shadow: 0 0 0 2px rgba(0,0,0,0.12); }
+    .add-form input[type="text"]::placeholder { color: var(--text-tertiary); }
+
+    .add-form input[type="datetime-local"] {
+      flex: 1;
+      height: 38px;
+      padding: 0 10px;
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-md);
+      font-size: 13px;
+      background: var(--bg-secondary);
+      color: var(--text);
+      outline: none;
     }
 
-    .add-form input::placeholder { color: var(--text-tertiary); }
+    .add-form input[type="datetime-local"]:focus { box-shadow: 0 0 0 2px rgba(0,0,0,0.12); }
+
+    .date-label {
+      font-size: 12px;
+      color: var(--text-tertiary);
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
 
     .add-btn {
-      height: 42px;
+      height: 40px;
       padding: 0 16px;
       border: 0.5px solid var(--border-hover);
       border-radius: var(--radius-md);
@@ -125,17 +149,9 @@
 
     .filter-btn:hover:not(.active) { background: var(--bg); }
 
-    .count {
-      font-size: 13px;
-      color: var(--text-tertiary);
-      margin-bottom: 0.75rem;
-    }
+    .count { font-size: 13px; color: var(--text-tertiary); margin-bottom: 0.75rem; }
 
-    .tasks {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
+    .tasks { display: flex; flex-direction: column; gap: 8px; }
 
     .task-card {
       background: var(--bg);
@@ -148,6 +164,8 @@
     }
 
     .task-card:hover { border-color: var(--border-hover); }
+    .task-card.overdue { border-left: 3px solid #E24B4A; }
+    .task-card.due-soon { border-left: 3px solid #EF9F27; }
 
     .status-btn {
       flex-shrink: 0;
@@ -176,14 +194,17 @@
       line-height: 1.4;
     }
 
-    .task-name.done {
-      text-decoration: line-through;
-      color: var(--text-tertiary);
+    .task-name.done { text-decoration: line-through; color: var(--text-tertiary); }
+
+    .task-meta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      flex-wrap: wrap;
     }
 
     .status-badge {
-      display: inline-block;
-      margin-top: 6px;
       font-size: 11px;
       padding: 2px 8px;
       border-radius: var(--radius-md);
@@ -193,6 +214,22 @@
     .badge-todo { background: #EEEDFE; color: #3C3489; }
     .badge-wip  { background: #FAEEDA; color: #633806; }
     .badge-done { background: #EAF3DE; color: #27500A; }
+
+    .due-badge {
+      font-size: 11px;
+      padding: 2px 8px;
+      border-radius: var(--radius-md);
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .due-normal { background: #E6F1FB; color: #0C447C; }
+    .due-soon   { background: #FAEEDA; color: #633806; }
+    .due-overdue { background: #FCEBEB; color: #A32D2D; }
+
+    .task-actions { display: flex; gap: 2px; flex-shrink: 0; }
 
     .icon-btn {
       width: 30px;
@@ -207,10 +244,12 @@
       color: var(--text-secondary);
       font-size: 17px;
       flex-shrink: 0;
+      text-decoration: none;
     }
 
     .icon-btn:hover { background: var(--bg-secondary); color: var(--text); }
     .icon-btn.del:hover { color: #A32D2D; background: #FCEBEB; }
+    .icon-btn.gcal:hover { color: #185FA5; background: #E6F1FB; }
 
     .empty {
       text-align: center;
@@ -227,12 +266,20 @@
     <div class="title">
       <i class="ti ti-checkbox" aria-hidden="true"></i> My Todo
     </div>
+
     <div class="add-form">
-      <input type="text" id="new-task" placeholder="新しいタスクを入力..." maxlength="100" />
-      <button class="add-btn" onclick="addTask()">
-        <i class="ti ti-plus" aria-hidden="true"></i>追加
-      </button>
+      <div class="add-row">
+        <input type="text" id="new-task" placeholder="新しいタスクを入力..." maxlength="100" />
+        <button class="add-btn" onclick="addTask()">
+          <i class="ti ti-plus" aria-hidden="true"></i>追加
+        </button>
+      </div>
+      <div class="add-row">
+        <span class="date-label"><i class="ti ti-calendar" aria-hidden="true"></i>期限</span>
+        <input type="datetime-local" id="new-due" />
+      </div>
     </div>
+
     <div class="filters">
       <button class="filter-btn active" onclick="setFilter('all', this)">すべて</button>
       <button class="filter-btn" onclick="setFilter('todo', this)">未着手</button>
@@ -248,9 +295,7 @@
     let filter = 'all';
     let nextId = tasks.length ? Math.max(...tasks.map(t => t.id)) + 1 : 1;
 
-    function save() {
-      localStorage.setItem('todo-tasks', JSON.stringify(tasks));
-    }
+    function save() { localStorage.setItem('todo-tasks', JSON.stringify(tasks)); }
 
     const STATUS = { todo: '未着手', wip: '着手中', done: '完了' };
     const BADGE  = { todo: 'badge-todo', wip: 'badge-wip', done: 'badge-done' };
@@ -261,6 +306,42 @@
       return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     }
 
+    function dueState(due) {
+      if (!due) return null;
+      const now = Date.now();
+      const dt = new Date(due).getTime();
+      const diff = dt - now;
+      if (diff < 0) return 'overdue';
+      if (diff < 24 * 60 * 60 * 1000) return 'soon';
+      return 'normal';
+    }
+
+    function formatDue(due) {
+      if (!due) return '';
+      const d = new Date(due);
+      const now = new Date();
+      const isToday = d.toDateString() === now.toDateString();
+      const mm = String(d.getMonth() + 1).padStart(2, '0');
+      const dd = String(d.getDate()).padStart(2, '0');
+      const hh = String(d.getHours()).padStart(2, '0');
+      const mi = String(d.getMinutes()).padStart(2, '0');
+      return isToday ? `今日 ${hh}:${mi}` : `${mm}/${dd} ${hh}:${mi}`;
+    }
+
+    function gcalUrl(task) {
+      if (!task.due) return null;
+      const start = new Date(task.due);
+      const end = new Date(start.getTime() + 60 * 60 * 1000);
+      const fmt = d => d.toISOString().replace(/[-:]/g,'').split('.')[0];
+      const params = new URLSearchParams({
+        action: 'TEMPLATE',
+        text: task.name,
+        dates: `${fmt(start)}/${fmt(end)}`,
+        details: `Todoアプリから追加: ${task.name}`
+      });
+      return `https://calendar.google.com/calendar/render?${params}`;
+    }
+
     function render() {
       const list = document.getElementById('task-list');
       const visible = filter === 'all' ? tasks : tasks.filter(t => t.status === filter);
@@ -269,28 +350,47 @@
         list.innerHTML = '<div class="empty"><i class="ti ti-mood-smile" aria-hidden="true"></i>タスクはありません</div>';
         return;
       }
-      list.innerHTML = visible.map(t => `
-        <div class="task-card">
-          <button class="status-btn" onclick="cycleStatus(${t.id})" title="${STATUS[NEXT[t.status]]}に変更" aria-label="状態を変更">
-            <i class="ti ${ICONS[t.status]}" aria-hidden="true"></i>
-          </button>
-          <div class="task-body">
-            <div class="task-name${t.status === 'done' ? ' done' : ''}">${esc(t.name)}</div>
-            <span class="status-badge ${BADGE[t.status]}">${STATUS[t.status]}</span>
+      list.innerHTML = visible.map(t => {
+        const state = t.status !== 'done' ? dueState(t.due) : null;
+        const cardClass = state === 'overdue' ? ' overdue' : state === 'soon' ? ' due-soon' : '';
+        const dueBadge = t.due ? (() => {
+          const cls = state === 'overdue' ? 'due-overdue' : state === 'soon' ? 'due-soon' : 'due-normal';
+          const icon = state === 'overdue' ? 'ti-alert-circle' : 'ti-clock';
+          return `<span class="due-badge ${cls}"><i class="ti ${icon}" style="font-size:11px" aria-hidden="true"></i>${esc(formatDue(t.due))}</span>`;
+        })() : '';
+        const gcal = gcalUrl(t);
+        const gcalBtn = gcal ? `<a class="icon-btn gcal" href="${esc(gcal)}" target="_blank" rel="noopener" title="Googleカレンダーに追加" aria-label="Googleカレンダーに追加"><i class="ti ti-brand-google" aria-hidden="true"></i></a>` : '';
+        return `
+          <div class="task-card${cardClass}">
+            <button class="status-btn" onclick="cycleStatus(${t.id})" title="${STATUS[NEXT[t.status]]}に変更" aria-label="状態を変更">
+              <i class="ti ${ICONS[t.status]}" aria-hidden="true"></i>
+            </button>
+            <div class="task-body">
+              <div class="task-name${t.status === 'done' ? ' done' : ''}">${esc(t.name)}</div>
+              <div class="task-meta">
+                <span class="status-badge ${BADGE[t.status]}">${STATUS[t.status]}</span>
+                ${dueBadge}
+              </div>
+            </div>
+            <div class="task-actions">
+              ${gcalBtn}
+              <button class="icon-btn del" onclick="deleteTask(${t.id})" aria-label="削除">
+                <i class="ti ti-trash" aria-hidden="true"></i>
+              </button>
+            </div>
           </div>
-          <button class="icon-btn del" onclick="deleteTask(${t.id})" aria-label="削除">
-            <i class="ti ti-trash" aria-hidden="true"></i>
-          </button>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
 
     function addTask() {
       const inp = document.getElementById('new-task');
+      const due = document.getElementById('new-due');
       const name = inp.value.trim();
       if (!name) { inp.focus(); return; }
-      tasks.unshift({ id: nextId++, name, status: 'todo' });
+      tasks.unshift({ id: nextId++, name, status: 'todo', due: due.value || null });
       inp.value = '';
+      due.value = '';
       save();
       render();
     }
